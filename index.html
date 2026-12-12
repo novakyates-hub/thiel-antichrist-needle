@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Thiel Antichrist Needle</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #14141c;
+    --red: #e63946;
+    --gold: #f4a261;
+    --blue: #4cc9f0;
+    --text: #e0e0e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #0a0a0f;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 1.2rem 0.8rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    margin: 0 0 0.4rem;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .sub {
+    text-align: center;
+    max-width: 520px;
+    color: #999;
+    margin-bottom: 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .container {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.2rem;
+    max-width: 520px;
+    width: 100%;
+  }
+  .input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  @media (min-width: 500px) {
+    .input-row { flex-direction: row; }
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #2a2a35;
+    border-radius: 10px;
+    background: #0d0d12;
+    color: white;
+    width: 100%;
+  }
+  button {
+    padding: 0.85rem 1.4rem;
+    background: linear-gradient(135deg, var(--red), #c1121f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+  }
+  @media (min-width: 500px) {
+    button { width: auto; }
+  }
+  .gauge-wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 0.5rem;
+  }
+  .gauge-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .score-display {
+    text-align: center;
+    font-size: clamp(3rem, 12vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1;
+    margin: -0.5rem 0 0.2rem;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .verdict {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+  .reasons, .scale-legend {
+    background: #0d0d12;
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .reasons h3, .scale-legend h3 {
+    margin: 0 0 0.7rem;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+  .reasons li { margin: 0.45rem 0; line-height: 1.4; }
+  .scale-grid {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.92rem;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+    justify-content: center;
+  }
+  .presets button {
+    background: #222;
+    width: auto;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #555;
+    max-width: 480px;
+  }
+  #needle {
+    transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+    transform-origin: 200px 190px;
+  }
+</style>
+</head>
+<body>
+  <h1>The Thiel Antichrist Needle</h1>
+  <p class="sub">A parody needle that scores people against the signs Peter Thiel described in his 2025 antichrist lectures.</p>
+
+  <div class="container">
+    <div class="input-row">
+      <input type="text" id="nameInput" placeholder="Who are we measuring?" value="Dario Amodei">
+      <button onclick="measure()">Measure</button>
+    </div>
+
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 400 230">
+        <defs>
+          <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4cc9f0"/>
+            <stop offset="45%" stop-color="#90e0ef"/>
+            <stop offset="75%" stop-color="#e63946"/>
+            <stop offset="100%" stop-color="#6a040f"/>
+          </linearGradient>
+        </defs>
+        <path d="M 40 200 A 160 160 0 0 1 360 200" fill="none" stroke="url(#gaugeGrad)" stroke-width="28" stroke-linecap="round"/>
+        <text x="40" y="215" fill="#777" font-size="13" text-anchor="middle">0</text>
+        <text x="125" y="75" fill="#777" font-size="13">25</text>
+        <text x="190" y="48" fill="#777" font-size="13">50</text>
+        <text x="255" y="75" fill="#777" font-size="13">75</text>
+        <text x="360" y="215" fill="#777" font-size="13" text-anchor="middle">100</text>
+        <text x="18" y="185" fill="#0a192f" font-size="13" font-weight="600" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">Katechon</text>
+        <text x="355" y="185" fill="#f87171" font-size="12" font-weight="600" text-anchor="end" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">May Be the Antichrist</text>
+        <g id="needle" transform="rotate(0 200 200)">
+          <line x1="200" y1="200" x2="200" y2="55" stroke="#f8f9fa" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="200" cy="200" r="8" fill="#f8f9fa"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="score-display" id="score">--</div>
+    <div class="verdict" id="verdict">Enter a name</div>
+
+    <div class="reasons" id="reasons">
+      <h3>Why this score</h3>
+      <ul id="reasonList"></ul>
+    </div>
+
+    <div class="scale-legend">
+      <h3>How the needle reads</h3>
+      <div class="scale-grid">
+        <div>0–20</div><div>Katechon</div>
+        <div>20–40</div><div>Mostly harmless</div>
+        <div>40–60</div><div>Suspicious</div>
+        <div>60–80</div><div>Legionnaire of the Antichrist</div>
+        <div>80–100</div><div>May be the Antichrist</div>
+      </div>
+      <p style="margin: 1rem 0 0; font-size: 0.85rem; color: #aaa; line-height: 1.4;">
+        Katechon is Thiel's term for the force that holds the antichrist back. The score is the average of the five signs, out of 100.
+      </p>
+    </div>
+
+    <div class="presets">
+      <button onclick="loadPreset('Dario Amodei')">Dario Amodei</button>
+      <button onclick="loadPreset('Eliezer Yudkowsky')">Eliezer Yudkowsky</button>
+      <button onclick="loadPreset('Greta Thunberg')">Greta Thunberg</button>
+      <button onclick="loadPreset('Sam Altman')">Sam Altman</button>
+      <button onclick="loadPreset('Elon Musk')">Elon Musk</button>
+      <button onclick="loadPreset('Nick Bostrom')">Nick Bostrom</button>
+    </div>
+  </div>
+
+  <p class="footer">Parody tool based on public descriptions of Peter Thiel’s 2025 lectures. Scores are interpretive and for entertainment.</p>
+
+<script>
+const profiles = {
+  "dario amodei": {
+    score: 82,
+    reasons: [
+      "Said merging all AI companies into one company is “definitely one approach you should consider” (TIME interview, Dec 2026)",
+      "Floated a coalition of different governments having oversight over the technology",
+      "Delayed training of the next frontier model until at least January and is pushing for AI speed limits / pacing",
+      "Heavy, repeated focus on existential risk as justification for more control and slower progress",
+      "Building powerful AI keeps him from scoring even higher on the pure “stop science” axis"
+    ]
+  },
+  "eliezer yudkowsky": {
+    score: 92,
+    reasons: [
+      "Called for shutting down large GPU clusters and tracking all GPUs sold worldwide",
+      "Argues for global-level coordination specifically to prevent advanced AI from being built",
+      "Constant, high-volume Armageddon / existential-risk rhetoric",
+      "Named by Thiel as a clear example of a modern Luddite who wants to stop science",
+      "Fits the “peace and safety” framing almost perfectly"
+    ]
+  },
+  "greta thunberg": {
+    score: 85,
+    reasons: [
+      "Central symbol of global coordination and regulation aimed at slowing industrial and technological progress",
+      "Explicitly cited by Thiel as a 21st-century Luddite type",
+      "Frames climate as an imminent Armageddon that justifies sweeping restrictions",
+      "Peace-and-safety language is the core of the public message"
+    ]
+  },
+  "sam altman": {
+    score: 58,
+    reasons: [
+      "Has publicly floated the idea of AI labs merging or coordinating to pace development",
+      "Talks about safety and existential risk while still racing to build",
+      "Supports some regulatory frameworks, but less aggressively than pure doomers",
+      "Mixed profile: builder first, regulator second"
+    ]
+  },
+  "elon musk": {
+    score: 18,
+    reasons: [
+      "Strongly pro-acceleration and publicly against heavy regulatory slowdowns",
+      "Opposes one-world government and centralized control structures",
+      "Actively building (SpaceX, xAI, Tesla) rather than trying to stop science",
+      "Often aligns with Thiel’s broader anti-stagnation views"
+    ]
+  },
+  "nick bostrom": {
+    score: 88,
+    reasons: [
+      "Wrote extensively about existential risk requiring preventative global governance",
+      "Ideas around compute governance and global policing of advanced AI",
+      "Named by Thiel among the legionnaires of the Antichrist",
+      "Classic “talk about Armageddon nonstop to justify control” pattern"
+    ]
+  }
+};
+
+function getProfile(name) {
+  const key = name.toLowerCase().trim();
+  if (profiles[key]) return profiles[key];
+  return {
+    score: 45,
+    reasons: [
+      "No detailed public record matched to Thiel’s specific signs",
+      "Generic mid-range score applied for illustration",
+      "Try one of the presets for full reasoning"
+    ]
+  };
+}
+
+function measure() {
+  const name = document.getElementById('nameInput').value.trim() || "Unknown";
+  const data = getProfile(name);
+  const angle = -90 + (data.score * 1.8);
+  document.getElementById('needle').style.transform = `rotate(${angle}deg)`;
+  document.getElementById('score').textContent = data.score;
+
+  let verdict = "Suspicious";
+  if (data.score >= 80) verdict = "May be the Antichrist";
+  else if (data.score >= 60) verdict = "Legionnaire of the Antichrist";
+  else if (data.score >= 40) verdict = "Suspicious";
+  else if (data.score >= 20) verdict = "Mostly harmless";
+  else verdict = "Katechon";
+
+  document.getElementById('verdict').textContent = verdict + " — " + name;
+
+  const list = document.getElementById('reasonList');
+  list.innerHTML = "";
+  data.reasons.forEach(r => {
+    const li = document.createElement('li');
+    li.textContent = r;
+    list.appendChild(li);
+  });
+}
+
+function loadPreset(name) {
+  document.getElementById('nameInput').value = name;
+  measure();
+}
+
+window.onload = () => measure();
+</script>
+</body>
+</html>
